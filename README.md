@@ -64,6 +64,6 @@ Tests: `npm test`. Keine Abhängigkeiten außer Node ab Version 20 und Git.
 
 - Skill "Aktiviere Blender hier", der `mcpm on` aufruft
 
-## Fremde Bestandteile
+## Lizenz
 
-[Basecoat](https://basecoatui.com) (MIT), [Albert Sans](https://github.com/usted/Albert-Sans) (OFL 1.1) und [Lucide](https://lucide.dev) (ISC), Lizenztexte in `public/vendor/LICENSES.txt`.
+MIT, siehe [LICENSE](LICENSE). Mitgeliefert werden [Basecoat](https://basecoatui.com) (MIT), [Albert Sans](https://github.com/usted/Albert-Sans) (OFL 1.1) und [Lucide](https://lucide.dev) (ISC), Lizenztexte in `public/vendor/LICENSES.txt`.

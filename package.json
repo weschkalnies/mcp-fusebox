@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "description": "MCPs für Claude Code sammeln und pro Projekt einschalten",
+  "license": "MIT",
   "type": "module",
   "engines": { "node": ">=20" },
   "bin": { "mcpm": "bin/mcpm.mjs" },

@@ -1,4 +1,4 @@
-Mitgelieferte Dateien Dritter
+Bundled third-party files
 
 === basecoat-css 1.5.2 ===
 MIT License

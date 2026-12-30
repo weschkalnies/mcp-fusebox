@@ -1,11 +1,16 @@
 {
-  "name": "claude-mcp-manager",
+  "name": "mcp-fusebox",
   "version": "1.0.0",
   "private": true,
-  "description": "MCPs für Claude Code sammeln und pro Projekt einschalten",
+  "description": "Collect MCP servers for Claude Code and turn them on per project",
   "license": "MIT",
+  "author": "Nick Weschkalnies",
+  "homepage": "https://github.com/weschkalnies/mcp-fusebox",
+  "repository": { "type": "git", "url": "git+https://github.com/weschkalnies/mcp-fusebox.git" },
+  "bugs": "https://github.com/weschkalnies/mcp-fusebox/issues",
+  "funding": "https://buymeacoffee.com/weschkalnies",
   "type": "module",
-  "engines": { "node": ">=20" },
-  "bin": { "mcpm": "bin/mcpm.mjs" },
-  "scripts": { "start": "node bin/mcpm.mjs ui", "test": "node --test test/*.test.mjs" }
+  "engines": { "node": ">=22" },
+  "bin": { "fusebox": "bin/fusebox.mjs" },
+  "scripts": { "start": "node bin/fusebox.mjs ui", "test": "node --test test/*.test.mjs" }
 }

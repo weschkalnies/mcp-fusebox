@@ -1,4 +1,4 @@
-/* Eigene Schicht über Basecoat (vendor/basecoat.css): Farben, Schrift, Aufbau. */
+/* Our layer on top of Basecoat (vendor/basecoat.css): colours, font, layout. */
 @font-face { font-family: "Albert Sans"; src: url("/vendor/albert-sans.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 
 :root {
@@ -37,10 +37,11 @@ svg.icon { width: 1.1em; height: 1.1em; flex: none; fill: none; stroke: currentC
 .note a { text-decoration: underline; text-underline-offset: .2em; }
 .error { color: var(--destructive); }
 
-/* Kopf */
+/* Header */
 .top { position: sticky; top: 0; z-index: 5; background: var(--card); border-bottom: 1px solid var(--border); }
 .top > div, main { max-width: 66rem; margin-inline: auto; padding-inline: 1.25rem; }
 .top > div { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem 2rem; padding-block: .6rem; }
+.top-end { display: flex; align-items: center; gap: .5rem; }
 h1 { display: flex; align-items: center; gap: .6rem; font-size: 1.1rem; font-weight: 650; }
 h2 { font-size: 1.15rem; font-weight: 650; margin: 2rem 0 .8rem; }
 nav { display: flex; gap: .25rem; }
@@ -49,7 +50,7 @@ nav a:hover { background: var(--accent); color: var(--foreground); }
 nav a[aria-current] { background: color-mix(in oklch, var(--primary) 13%, transparent); color: light-dark(oklch(.38 .1 157), oklch(.84 .12 157)); }
 main { padding-block: 1.5rem 5rem; }
 
-/* Bedienelemente: Basecoat, etwas größer */
+/* Controls: Basecoat, slightly larger */
 .btn { font-size: .925rem; height: 2.4rem; padding-inline: .9rem; gap: .45rem; cursor: pointer; }
 .btn[data-size=sm] { height: 2rem; padding-inline: .7rem; font-size: .875rem; }
 .btn[data-size=icon] { width: 2.1rem; height: 2.1rem; padding: 0; color: var(--muted-foreground); }
@@ -74,7 +75,7 @@ main { padding-block: 1.5rem 5rem; }
 .bar label { font-weight: 600; }
 .bar .select { flex: 1 1 18rem; width: auto; font-weight: 500; }
 
-/* Schalter: eine Tabelle, jede Gruppe als Karte */
+/* Switches: one table, each group as a card */
 table { width: 100%; border-collapse: separate; border-spacing: 0; }
 th { text-align: start; font-weight: 500; }
 thead th { color: var(--muted-foreground); font-size: .875rem; padding: .25rem .5rem; }
@@ -106,10 +107,18 @@ tbody tr:not(.group):hover > * { background: color-mix(in oklch, var(--accent) 4
 .tile { display: grid; place-items: center; width: 2.1rem; height: 2.1rem; flex: none; border-radius: .5rem; overflow: hidden; font-weight: 650; font-size: 1rem; background: light-dark(oklch(.92 .045 var(--hue, 165)), oklch(.36 .06 var(--hue, 165))); color: light-dark(oklch(.4 .1 var(--hue, 165)), oklch(.88 .08 var(--hue, 165))); }
 .tile img { width: 100%; height: 100%; object-fit: cover; }
 
-/* Verzeichnis und Listen */
+/* Directory and lists */
 .search { position: relative; }
 .search > .icon { position: absolute; inset: 0 auto 0 .9rem; margin-block: auto; color: var(--muted-foreground); pointer-events: none; z-index: 1; }
 .search .input { height: 2.9rem; padding-inline-start: 2.6rem; }
+.chips { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .9rem; border: 0; padding: 0; min-width: 0; }
+.chips label { display: inline-flex; align-items: center; min-height: 2.2rem; padding: .25rem .8rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); font-size: .925rem; cursor: pointer; }
+.chips label:hover { border-color: var(--input); }
+.chips label:has(:checked) { background: var(--primary); border-color: var(--primary); color: var(--primary-foreground); }
+.chips label:has(:focus-visible) { outline: 2px solid var(--ring); outline-offset: 2px; }
+.chips input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+@media (forced-colors: active) { .chips label:has(:checked) { outline: 2px solid Highlight; } }
+.extra { font-weight: 450; font-size: .8rem; color: var(--muted-foreground); border: 1px solid var(--border); border-radius: .35rem; padding: .05rem .4rem; white-space: nowrap; }
 .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: .8rem; }
 .tiles > li { display: grid; grid-template-rows: auto 1fr auto; gap: .65rem; padding: 1rem; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); transition: border-color .15s; }
 .tiles > li:hover { border-color: var(--input); }
@@ -134,7 +143,7 @@ tbody tr:not(.group):hover > * { background: color-mix(in oklch, var(--accent) 4
 @keyframes wait { to { opacity: .45; } }
 #more { margin-top: 1rem; }
 
-/* Dialog und Meldung */
+/* Dialog and toast */
 .mm-dialog { margin: auto; width: min(38rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); overflow: auto; padding: 1.5rem; background: var(--card); color: var(--foreground); border: 1px solid var(--border); border-radius: calc(var(--radius) + .3rem); box-shadow: 0 1.2rem 3rem rgb(0 0 0 / .22); }
 .mm-dialog:modal { overscroll-behavior: contain; }
 .mm-dialog::backdrop { overflow: hidden; overscroll-behavior: contain; }
@@ -155,6 +164,9 @@ tbody tr:not(.group):hover > * { background: color-mix(in oklch, var(--accent) 4
 .folder .row { flex: 1; min-width: 0; }
 .actions { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: flex-end; margin-top: .3rem; }
 .actions .danger { margin-inline-end: auto; }
+.about { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1rem; padding-top: 1rem; border-top: 1px solid var(--border); font-size: .9rem; color: var(--muted-foreground); }
+.about a { display: inline-flex; align-items: center; gap: .4rem; text-decoration: none; }
+.about a:hover { text-decoration: underline; text-underline-offset: .2em; }
 .btn.danger { color: var(--destructive); }
 
 #toast { position: fixed; inset: auto 1.25rem 1.25rem auto; margin: 0; max-width: min(28rem, calc(100vw - 2.5rem)); padding: .8rem 1.1rem; border: 0; border-radius: var(--radius); background: light-dark(oklch(.26 .02 165), oklch(.93 .008 165)); color: light-dark(#fff, oklch(.2 .02 165)); box-shadow: 0 .5rem 1.5rem rgb(0 0 0 / .2); }
@@ -168,9 +180,9 @@ tbody tr:not(.group):hover > * { background: color-mix(in oklch, var(--accent) 4
   .mm-dialog[open], #toast:popover-open { transform: none; @starting-style { transform: translateY(.5rem); } }
 }
 
-/* Zeilen gleiten an ihren neuen Platz, wenn sie die Gruppe wechseln */
-#switches tr { view-transition-class: zeile; }
-::view-transition-group(.zeile) { animation-duration: .28s; animation-timing-function: ease-in-out; }
+/* Rows glide to their new place when they change groups */
+#switch-table tr { view-transition-class: row; }
+::view-transition-group(.row) { animation-duration: .28s; animation-timing-function: ease-in-out; }
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
   .input[type=checkbox][role=switch], .input[type=checkbox][role=switch]::before, .list > .wait { transition: none; animation: none; }

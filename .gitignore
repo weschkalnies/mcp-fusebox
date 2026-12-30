@@ -1,12 +1,12 @@
-# Abhängigkeiten und Ausgaben
+# Dependencies and output
 node_modules/
 coverage/
 *.log
 *.tmp
 tmp-*/
 
-# Zugangsdaten und lokale Daten. Sie liegen normalerweise in ~/.config/mcpm,
-# hier nur für den Fall, dass jemand sie ins Projekt kopiert.
+# Credentials and local data. They normally live in ~/.config/mcp-fusebox;
+# these rules only help if someone copies them into the project.
 .env
 .env.*
 !.env.example
@@ -19,7 +19,7 @@ backups/
 *.pem
 *.key
 
-# Persönliche Einstellungen von Werkzeugen
+# Personal tool settings
 .claude/settings.local.json
 CLAUDE.local.md
 .mcp.json

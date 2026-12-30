@@ -1,0 +1,29 @@
+# Abhängigkeiten und Ausgaben
+node_modules/
+coverage/
+*.log
+*.tmp
+tmp-*/
+
+# Zugangsdaten und lokale Daten. Sie liegen normalerweise in ~/.config/mcpm,
+# hier nur für den Fall, dass jemand sie ins Projekt kopiert.
+.env
+.env.*
+!.env.example
+.claude.json*
+catalog.json
+settings.json
+original*.json
+registry-cache.json
+backups/
+*.pem
+*.key
+
+# Persönliche Einstellungen von Werkzeugen
+.claude/settings.local.json
+CLAUDE.local.md
+.mcp.json
+.vscode/
+.idea/
+.DS_Store
+.directory

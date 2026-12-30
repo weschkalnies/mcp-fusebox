@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>MCP-Verwaltung</title>
+<link rel="icon" href="/icon.svg">
+<link rel="preload" href="/vendor/albert-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/vendor/basecoat.css">
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1><img src="/icon.svg" alt="" width="28" height="28">MCP-Verwaltung</h1>
+    <nav aria-label="Bereiche">
+      <a href="#schalter" data-icon="schalter">Schalter</a>
+      <a href="#vorlagen" data-icon="vorlagen">Vorlagen</a>
+      <a href="#verzeichnis" data-icon="verzeichnis">Verzeichnis</a>
+      <a href="#sicherungen" data-icon="sicherungen">Sicherungen</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section id="view-schalter" aria-label="Schalter" hidden>
+    <div class="bar">
+      <label for="project">Projekt</label>
+      <select id="project" class="select"></select>
+      <button type="button" class="btn" data-variant="outline" id="add-project" data-icon="folderOpen">Anderer Ordner</button>
+      <button type="button" class="btn" id="add-server" data-icon="plus">Eigener MCP</button>
+    </div>
+    <table id="switches">
+      <thead><tr><th scope="col">MCP</th><th scope="col" class="num">Kontext</th><th scope="col" class="sw">Dieses Projekt</th><th scope="col" class="sw">Immer aktiv</th><th scope="col" class="edit"><span class="hidden-text">Bearbeiten</span></th></tr></thead>
+    </table>
+    <p id="budget" class="note"></p>
+  </section>
+
+  <section id="view-vorlagen" aria-label="Vorlagen" hidden>
+    <div class="bar end"><button type="button" class="btn" id="add-template" data-icon="plus">Neue Vorlage</button></div>
+    <ul id="templates" class="list"></ul>
+  </section>
+
+  <section id="view-verzeichnis" aria-label="Verzeichnis" hidden>
+    <div class="search" data-icon="search"><input id="q" class="input" type="search" placeholder="MCP suchen" aria-label="MCP suchen" autocomplete="off" spellcheck="false"></div>
+    <div id="recommended-wrap"><h2>Beliebt</h2><ul id="recommended" class="tiles"></ul></div>
+    <h2 id="all-title">Alle, nach GitHub-Sternen</h2>
+    <ul id="all" class="list"></ul>
+    <button type="button" class="btn" data-variant="outline" id="more" hidden>Mehr laden</button>
+    <p class="note">Quelle: <a href="https://github.com/mcp" target="_blank" rel="noreferrer">GitHub MCP Registry</a></p>
+  </section>
+
+  <section id="view-sicherungen" aria-label="Sicherungen" hidden>
+    <ul id="snapshots" class="list"></ul>
+    <p class="note" id="files"></p>
+  </section>
+</main>
+
+<dialog id="dialog" class="mm-dialog" aria-labelledby="dialog-title"></dialog>
+<div id="toast" role="status" popover="manual"></div>
+</body>
+</html>

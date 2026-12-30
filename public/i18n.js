@@ -2,6 +2,7 @@
 export const languages = { en: 'English', de: 'Deutsch' };
 
 export const de = {
+  'Saved in the catalog. These projects keep their own, different entry: {dirs}': 'Im Katalog gespeichert. Diese Projekte behalten ihren eigenen, abweichenden Eintrag: {dirs}',
   'Buy me a coffee': 'Spendier mir einen Kaffee',
   'AI memory': 'KI-Gedächtnis',
   'Security': 'Sicherheit',
@@ -50,7 +51,8 @@ export const de = {
   'Connectors from your Claude account': 'Connectors aus deinem Claude-Konto',
   'Context': 'Kontext',
   'Could not check (no connection): {names}': 'Nicht prüfbar (keine Verbindung): {names}',
-  'Credentials are hidden and stay unchanged as long as you leave the dots.': 'Zugangsdaten sind verdeckt und bleiben erhalten, solange du die Punkte stehen lässt.',
+  'Saved values in env and headers, such as tokens, are shown as dots. Leave the dots to keep a value, or replace them completely with a new one.': 'Gespeicherte Werte in env und headers, zum Beispiel Token, erscheinen als Punkte. Lass die Punkte stehen, um einen Wert zu behalten, oder ersetze sie ganz durch einen neuen.',
+  'Please replace the dots in “{name}” completely.': 'Bitte die Punkte bei „{name}“ ganz ersetzen.',
   'Currently {version}': 'Bisher {version}',
   'Custom MCP': 'Eigener MCP',
   'Dark': 'Dunkel',

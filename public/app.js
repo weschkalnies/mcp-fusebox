@@ -230,7 +230,7 @@ function editDialog(s) {
   const others = s.usedIn.filter((p) => p !== project);
   openDialog(s.name, [
     ...groupField(s.group),
-    field(tr('Configuration'), h('textarea', { class: 'textarea', name: 'config', rows: 11, spellcheck: 'false', value: JSON.stringify(s.config, null, 2) }), Object.keys({ ...s.config.env, ...s.config.headers }).length ? tr('Credentials are hidden and stay unchanged as long as you leave the dots.') : undefined),
+    field(tr('Configuration'), h('textarea', { class: 'textarea', name: 'config', rows: 11, spellcheck: 'false', value: JSON.stringify(s.config, null, 2) }), Object.keys({ ...s.config.env, ...s.config.headers }).length ? tr('Saved values in env and headers, such as tokens, are shown as dots. Leave the dots to keep a value, or replace them completely with a new one.') : undefined),
     s.test?.ok && h('p', {}, tr('{tools} tools. ~{tokens} tokens at session start, ~{full} with all descriptions.', { tools: s.test.tools, tokens: num.format(s.test.tokens), full: num.format(s.test.fullTokens) })),
     others.length > 0 && !s.always && h('p', {}, tr('Also on in: {dirs}', { dirs: others.join(', ') })),
     s.source?.link && h('p', {}, h('a', { href: s.source.link, target: '_blank', rel: 'noreferrer' }, tr('Project page'))),
@@ -238,7 +238,11 @@ function editDialog(s) {
       btn({ ...outline, class: 'danger', onclick: () => removeDialog(s) }, tr('Remove'), 'trash'),
       btn({ ...outline, onclick: (e) => { const b = e.currentTarget; test(s.name, b).then(() => dialog.close()); } }, s.test ? tr('Measure again') : tr('Measure'), 'gauge'),
       cancel(), submit(tr('Save'))),
-  ], async (f) => { await api('/api/update', { name: s.name, group: f.get('group'), config: parse(f.get('config')) }); await refresh(); });
+  ], async (f) => {
+    const { kept } = await api('/api/update', { name: s.name, group: f.get('group'), config: parse(f.get('config')) });
+    await refresh();
+    toast(kept?.length ? tr('Saved in the catalog. These projects keep their own, different entry: {dirs}', { dirs: kept.join(', ') }) : `${tr('Saved.')} ${NEXT}`);
+  });
 }
 
 function removeDialog(s) {

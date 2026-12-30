@@ -313,3 +313,27 @@ test('the current version is in the changelog', () => {
   const { version } = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
   assert.ok(fs.readFileSync(path.join(root, 'CHANGELOG.md'), 'utf8').includes(`\n## ${version}\n`), `add "## ${version}" to CHANGELOG.md`);
 });
+
+test('new credentials are saved, half replaced dots are refused', () => {
+  setup();
+  store.addServer('web', { type: 'http', url: 'https://x.test', headers: { Authorization: 'Bearer old' } });
+  const config = (Authorization) => ({ config: { type: 'http', url: 'https://x.test', headers: { Authorization } } });
+  assert.throws(() => store.updateServer('web', config('Bearer ••••••')), store.UserError);
+  assert.throws(() => store.updateServer('web', config('new•')), store.UserError);
+  store.updateServer('web', config('Bearer new'));
+  store.updateServer('web', config('••••••'));
+  assert.equal(store.getConfig('web').headers.Authorization, 'Bearer new');
+});
+
+test('editing names the projects that keep their own entry', () => {
+  const { a, b, read, file } = setup();
+  store.addServer('web', { command: 'x', env: { KEY: 'old' } });
+  store.setInProject(a, ['web'], true);
+  store.setInProject(b, ['web'], true);
+  const cfg = read(); cfg.projects[b].mcpServers.web.env.KEY = 'own'; fs.writeFileSync(file, JSON.stringify(cfg));
+  assert.deepEqual(store.updateServer('web', { config: { command: 'x', env: { KEY: 'new' } } }), [b]);
+  assert.equal(read().projects[a].mcpServers.web.env.KEY, 'new');
+  assert.equal(read().projects[b].mcpServers.web.env.KEY, 'own');
+  store.setInProject(b, ['web'], false); // the difference is remembered for the next time
+  assert.deepEqual(store.updateServer('web', { config: { command: 'x', env: { KEY: 'newer' } } }), [b]);
+});

@@ -337,3 +337,15 @@ test('editing names the projects that keep their own entry', () => {
   store.setInProject(b, ['web'], false); // the difference is remembered for the next time
   assert.deepEqual(store.updateServer('web', { config: { command: 'x', env: { KEY: 'newer' } } }), [b]);
 });
+
+test('restored backups are listed with local time', () => {
+  const { a } = setup();
+  store.setInProject(a, ['two'], false);
+  const { id, at } = store.listSnapshots().find((s) => s.id !== 'original');
+  store.restore(id);
+  const local = new Date(at).toLocaleString('en', { dateStyle: 'medium', timeStyle: 'short' });
+  assert.ok(store.listSnapshots().some((s) => s.reason === `Restore backup from ${local}`));
+  const file = join(process.env.FUSEBOX_HOME, 'backups', `${id}.json`);
+  fs.writeFileSync(file, JSON.stringify({ ...JSON.parse(fs.readFileSync(file, 'utf8')), reason: ['Restore backup from {date}', { date: at.slice(0, 16).replace('T', ' ') }] }));
+  assert.equal(store.listSnapshots().find((s) => s.id === id).reason, `Restore backup from ${local}`);
+});

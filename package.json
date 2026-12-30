@@ -1,6 +1,6 @@
 {
   "name": "mcp-fusebox",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "private": true,
   "description": "Collect MCP servers for Claude Code and turn them on per project",
   "license": "MIT",
